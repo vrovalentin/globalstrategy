@@ -1,0 +1,62 @@
+[
+  {
+    "file": "world-bright.png",
+    "description": "Мир 1. Яркий Low Poly, первоначальная компоновка",
+    "bytes": 2801501
+  },
+  {
+    "file": "world-dark.png",
+    "description": "Мир 2. Мрачный реализм и оформление панели",
+    "bytes": 3540872
+  },
+  {
+    "file": "world.png",
+    "description": "Мир 3. Эталон света, палитры и границ. Перенести в 2D",
+    "bytes": 2920242
+  },
+  {
+    "file": "town-3d.png",
+    "description": "Ранний 3D. Выбор места фермы",
+    "bytes": 3176950
+  },
+  {
+    "file": "city-3d.png",
+    "description": "Ранний 3D. Развитый город",
+    "bytes": 3640121
+  },
+  {
+    "file": "battle-3d.png",
+    "description": "Ранний 3D. Массовая атака",
+    "bytes": 3680738
+  },
+  {
+    "file": "guard-3d.png",
+    "description": "Ранний 3D. Примерочная одного персонажа",
+    "bytes": 2667670
+  },
+  {
+    "file": "schematic.png",
+    "description": "Предельно простая схема. От неё оставили счётчики",
+    "bytes": 1594868
+  },
+  {
+    "file": "turn-01.png",
+    "description": "Локальная карта. Изометрия, первый ход",
+    "bytes": 2999132
+  },
+  {
+    "file": "turn-10.png",
+    "description": "Локальная карта. Подготовка к десятой волне",
+    "bytes": 3133568
+  },
+  {
+    "file": "battle.png",
+    "description": "Бой. Атака орков и две команды",
+    "bytes": 2874342
+  },
+  {
+    "file": "barracks.png",
+    "description": "Казарма. Формирование отряда из пяти человек",
+    "bytes": 2320601
+  }
+]
