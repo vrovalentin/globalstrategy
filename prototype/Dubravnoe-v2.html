@@ -1,0 +1,110 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дубравное · HEX LORDS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182422;color:#ede6d2;font:14px system-ui}header,section,nav,footer,.line{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}header,section,nav,footer{padding:9px 12px;border-bottom:1px solid #675d42}header{background:linear-gradient(#33433d,#202d29)}h1{font:23px Georgia;margin:0;color:#ffdf9b}small{font-size:11px;color:#bdc6b5}button{cursor:pointer;background:#35463d;color:inherit;border:1px solid #68684e;border-radius:5px;padding:7px 10px;font:inherit}button:hover,.on{border-color:#efca83;background:#5a5739}button:disabled{opacity:.45;cursor:default}#res{background:#23322e;font-weight:600}#res span{white-space:nowrap}#map{display:block;width:100%;max-height:49vh;background:#819755}.cell{stroke:#fff7cc55;fill:#ffffff01;cursor:pointer}.off .cell{stroke:none}.cell:hover,.cell.sel{fill:#ffed954d;stroke:#fff4a5;stroke-width:2}#msg{background:#263831;padding:8px 12px;font-size:13px;color:#ebdaac;min-height:34px}nav{justify-content:flex-start;padding:6px 10px}nav button{flex:auto}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(207px,100%),1fr));gap:6px;padding:8px;max-height:27vh;overflow:auto;scrollbar-color:#918460 #23332a}.card{text-align:left;padding:9px;background:#2d3d35;border:1px solid #53614f;border-radius:5px}.card.on{background:#514f33;border-color:#eabc65}.card b{color:#f3d79f}.card small{display:block;margin:4px 0;font-size:12px}.card button{padding:3px 10px}footer{background:#202f2a;border-top:1px solid #897449;position:sticky;bottom:0}#end{background:linear-gradient(#af8443,#80542b);border-color:#e3bb76;font:bold 16px Georgia;padding:10px 15px}#log{padding:8px 12px;color:#b6bda9;font-size:12px}#people button{padding:3px 11px}em{color:#f6a888;font-style:normal}@media(min-width:1060px){main{display:grid;grid-template-columns:1fr 330px}svg{max-height:72vh}#list{max-height:54vh}aside{border-left:1px solid #756645}}@media(max-width:550px){body{font-size:12px}header,section,nav,footer{padding:6px;gap:5px}button{padding:6px}h1{font-size:19px}#end{font-size:14px;padding:9px}#list{grid-template-columns:1fr 1fr}}
+.bar{width:100%;height:6px;border-radius:4px;overflow:hidden;display:flex}.thumb{background:transparent;width:62px;height:60px;float:left;margin-right:9px;filter:drop-shadow(0 3px 2px #1117)}.cell.grow,.off .cell.grow{fill:#c5ff86aa;stroke:#fff5bc;stroke-width:2}.cell.grow:hover{fill:#fff7a5}.card{display:flow-root}.card small{line-height:1.42}#people small{font-size:12px}#list{grid-template-columns:repeat(auto-fit,minmax(min(234px,100%),1fr))}#map{max-height:45vh}.card b{font-size:14px}#msg button{padding:2px 7px}@media(min-width:1060px){#map{max-height:72vh}}@media(max-width:520px){.thumb{width:50px;height:50px}}</style>
+<svg width="0" height="0" style="position:absolute"><defs><image id="atlas" href="Buildings.png" width="1254" height="1254"/></defs></svg><header><div><small>H E X　L O R D S</small><h1>Дубравное</h1></div><div id="date"></div><button onclick="init()">↻ Заново</button></header>
+<section id="res"></section><main><div><section><small>РАВНИНА　·　11 × 11</small><div><button onclick="el('map').classList.toggle('off')">▦ Сетка</button> <button onclick="demo()">Пример застройки</button></div></section>
+<svg viewBox="0 0 840 472" id="map"></svg><div id="msg"></div></div>
+<aside><section id="people"></section><nav id="tabs"></nav><div id="list"></div></aside></main>
+<footer><div id="forecast"></div><button id="undo" onclick="back()">↶ Отменить</button><button id="end" onclick="turn()">Завершить ход ❯</button></footer><div id="log"></div>
+<script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).innerHTML=v,ico=['Зол. ','🌾','Дер. ','Кам. ','🛠️','⛓️'],months='Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь Январь Февраль'.split(' ');
+const T=[
+['Ратуша','🏛️',[],0,0,'Лагерь на 15 человек'],
+['Огород','🌱',[0,0,5,0,1],2,2,'Еда по сезонам · 5 / 5 / 3 / 1'],
+['Лесопилка','Дер. ',[5,0,8,0,2],3,3,'+6 дерева на работника'],
+['Хижина','🏠',[0,0,6,2,1],3,0,'+5 мест для жителей'],
+['Каменоломня','Кам. ',[10,0,8,0,3],5,3,'+4 камня на работника'],
+['Казарма','🛡️',[30,0,12,6,3],7,0,'1 стражник в месяц'],
+['Кузница','⚒️',[20,0,10,5,2],8,2,'2 дерева и 1 железо → 2 инструмента'],
+['Шахта','⛏️',[15,0,10,5,3],5,3,'+3 железа на работника'],
+['Амбар','🌾',[5,0,8,2,1],3,0,'+200 мест для еды'],
+['Рынок','Зол. ',[20,0,12,4,2],5,2,'+5 золота на торговца'],
+['Башня','🏰',[10,0,8,6,2],5,0,'Дозор · бой отключён'],
+['Частокол','Дер. ',[0,0,3],1,0,'Секция стены'],
+['Алтарь','🕯️',[25,0,5,10,1],5,0,'Мораль пока отключена'],
+['Огород+','🌾',[10,0,8,3,2],4,4,'Еда и урожай в сентябре'],
+['Ферма','🏡',[25,0,15,8,4],6,8,'Еда и повышенный урожай']];
+let s,h=[],mode=0,pick=0,sel=-1;
+const count=k=>s.b.filter(b=>b.k===k).length,used=()=>s.b.reduce((a,b)=>a+b.w,0),free=()=>s.pop-used()-s.n-s.g-s.t,cap=()=>200+200*count(8),fmt=(r,d=false)=>r.map((v,i)=>v?ico[i]+(d&&v>0?'+':'')+v:'').filter(Boolean).join('　')||'—',aff=k=>T[k][2].every((v,i)=>s.r[i]>=v),pay=(k,a)=>T[k][2].forEach((v,i)=>s.r[i]+=a*v),pos=i=>String.fromCharCode(65+i%11)+(1+Math.floor(i/11)),say=t=>put('msg',t);
+function init(){if(s&&!confirm('Начать заново?'))return;s={pop:15,r:[200,150,30,20,20,0],m:0,n:0,g:0,t:0,b:[{i:60,k:0,w:0}],q:[],grain:0,log:['В долину прибыли 15 крестьян.']};h=[];tab(0)}
+function save(){h.push(structuredClone(s));if(h.length>60)h.shift()}
+function back(){if(h.length){s=h.pop();tab(mode);say('Действие отменено.')}}
+function tab(m){options=[];mode=m;sel=-1;pick=0;render();el('list').scrollTop=0;say(['Выберите здание, затем свободную клетку на карте.','Выберите готовое здание и назначьте рабочих.','Каждый строитель выполняет 1 единицу работы за месяц.'][m])}
+function choose(k){tab(0);pick=k;render();say(T[k][0]+' · '+fmt(T[k][2])+' · Укажите место на карте.')}
+function order(i,k,c=[i]){if(!aff(k))return say('Не хватает ресурсов. Нужно '+fmt(T[k][2]));save();pay(k,-1);s.q.push({i,k,c,l:T[k][3]});tab(2);say('В очереди · '+T[k][0]+(s.n?'':' · Назначьте строителей.'))}
+let options=[];
+const cells=b=>b.c||[b.i],at=(arr,i)=>arr.find(b=>cells(b).includes(i)),xy=i=>[i%11,Math.floor(i/11)];
+function expand(i,k){
+ if(!aff(k))return say('Нужно '+fmt(T[k][2]));
+ let old=cells(at(s.b,i));options=[];
+ for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+ let add=old.map(j=>{let [x,y]=xy(j);x+=dx;y+=dy;return x<0||x>10||y<0||y>10?-1:x+y*11});
+ if(add.every(j=>j>=0&&!at(s.b,j)&&!at(s.q,j)))options.push({i,k,add,c:old.concat(add)})
+ }
+ sel=i;render();say(options.length?'Выберите подсвеченное направление расширения · '+T[k][0]+' · '+fmt(T[k][2])+' <button onclick="tab(1)">Отмена</button>':'Нет свободного места для расширения.')
+}
+function cell(i){
+ if(options.length){let opt=options.find(o=>o.add.includes(i));if(opt)order(opt.i,opt.k,opt.c);return}
+ let q=at(s.q,i),b=at(s.b,i);
+ if(pick&&(q||b))return say('Клетка занята. Выберите свободную.');
+ if(b){tab(1);sel=b.i;render();say(T[b.k][0]+' · '+pos(b.i)+' · Клеток '+cells(b).length);return}
+ if(q)return tab(2);if(pick)order(i,pick);else say(pos(i)+' · Свободно. Выберите здание в разделе «Строить».')
+}
+function demo(){if(s.m||s.q.length||s.b.length>1)return say('Пример доступен на старте.');let n=h.length;save();s.n=5;for(let [i,k] of [[70,1],[47,2],[82,1],[40,4]])order(i,k);h.splice(n+1);say('5 строителей за март закончат огород и лесопилку.')}
+function step(i,d){let b=s.b.find(b=>b.i===i);if(d>0&&(!free()||i===-2&&s.r[0]<10))return;save();if(i===-1)s.n+=d;else if(i===-2){s.t+=d;s.r[0]-=10*d}else b.w+=d;render()}
+function buttons(i,n,max){return '<span><button onclick="step('+i+',-1)" '+(!n?'disabled':'')+'>−</button>　'+n+'　<button onclick="step('+i+',1)" '+(!free()||n>=max||i===-2&&s.r[0]<10?'disabled':'')+'>+</button></span>'}
+function queue(j,up){save();if(up)[s.q[j-1],s.q[j]]=[s.q[j],s.q[j-1]];else pay(s.q.splice(j,1)[0].k,1);render()}
+function economy(){let r=[0,-s.pop,0,0,0,0],grain=0,m=s.m%12;for(let {k,w} of s.b){if([1,13,14].includes(k))r[1]+=w*[5,5,3,1][Math.floor(m/3)];if(k>=13&&m<6)grain+=w*(k===13?13:16);if(k===2)r[2]+=6*w;if(k===4)r[3]+=4*w;if(k===7)r[5]+=3*w;if(k===9)r[0]+=5*w}
+if(m===6)r[1]+=s.grain;for(let b of s.b.filter(b=>b.k===6)){let n=Math.min(b.w,Math.floor((s.r[2]+r[2])/2),s.r[5]+r[5]);r[2]-=2*n;r[5]-=n;r[4]+=2*n}return {r,grain}}
+function turn(){save();let {r,grain}=economy(),m=s.m%12,a=[months[m],fmt(r,true)];s.grain=m===6?0:s.grain+grain;r.forEach((v,i)=>s.r[i]+=v);if(s.r[1]<0)a.push('Не хватило еды '+(-s.r[1]));if(s.r[1]>cap())a.push('Потеряно еды '+(s.r[1]-cap()));s.r[1]=Math.max(0,Math.min(s.r[1],cap()));let n=Math.min(count(5),s.t);s.t-=n;s.g+=n;if(n)a.push('Стража +'+n);
+let work=s.n;while(work&&s.q.length){let q=s.q[0],u=Math.min(work,q.l);work-=u;q.l-=u;if(!q.l){let b=s.b.find(b=>b.i===q.i);if(b){b.k=q.k;b.c=q.c}else s.b.push({i:q.i,k:q.k,c:q.c,w:0});a.push('Готово · '+T[q.k][0]);s.q.shift()}}
+if(s.pop<15+count(3)*5&&s.r[1]>0){s.pop++;a.push('Новый житель +1')}s.m++;s.log.unshift(a.join(' · '));tab(1);say(s.log[0])}
+function render(){
+let m=s.m%12,e=economy(),html='',scroll=el('list').scrollTop;
+put('date',months[m]+' · Год '+(1+Math.floor(s.m/12))+'<br><small>Ход '+(s.m+1)+' · '+['Весна','Лето','Осень','Зима'][Math.floor(m/3)]+'</small>');
+put('res',s.r.map((v,i)=>'<span title="'+['Золото','Еда','Дерево','Камень','Инструменты','Железо'][i]+'">'+ico[i]+' '+v+(i===1?'<small> / '+cap()+'</small>':'')+'</span>').join(''));
+let beds=5*count(3),space=beds+15-s.pop;
+put('people','<div><b>Жители '+s.pop+' / '+(15+beds)+'</b>　Свободно <b style="color:#b9df88">'+free()+'</b><br><small>Хижины '+(s.pop-15)+' / '+beds+' · '+(space?(s.r[1]+e.r[1]>0?'Рост +1 / мес.':'Мало еды'):'Для роста нужна хижина')+'</small></div><div>Строители '+buttons(-1,s.n,s.pop)+'</div><div class="bar">'+[free(),s.n,used(),s.t+s.g].map((v,i)=>'<i style="flex:'+v+';background:'+['#a5c77c','#eabd75','#78aec5','#d27e68'][i]+'"></i>').join('')+'</div><small>🟢 Свободно '+free()+'　🟡 Строят '+s.n+'　🔵 Работают '+used()+'　🔴 Стража '+s.g+' · учится '+s.t+'</small>');
+put('tabs',['Строить','Жители','Очереди · '+(s.q.length+s.t)].map((v,i)=>'<button class="'+(i===mode?'on':'')+'" onclick="tab('+i+')">'+v+'</button>').join(''));
+if(!mode)T.forEach(([name,icon,c,l,w,desc],k)=>{if(k>0&&k<13)html+='<button class="card '+(k===pick?'on':'')+'" onclick="choose('+k+')">'+thumb(k)+'<b>'+name+'</b>　🔨 '+l+'<small>'+desc+(w?' · мест '+w:'')+'</small>'+(aff(k)?fmt(c):'<em>'+fmt(c)+'</em>')+'</button>'});
+if(mode===1)for(let {i,k,w} of [...s.b].sort((a,b)=>(b.i===sel)-(a.i===sel))){let t=T[k],u=k===1?13:k===13?14:0;html+='<div class="card '+(sel===i?'on':'')+'">'+thumb(k)+'<b>'+t[0]+' · '+pos(i)+'</b><small>'+t[5]+'</small>'+(t[4]?buttons(i,w,t[4])+' / '+t[4]:'')+(u&&!s.q.some(q=>q.i===i)?'<small>'+fmt(T[u][2])+' · 🔨 '+T[u][3]+'</small><button onclick="expand('+i+','+u+')">→ '+T[u][0]+' · '+(u===13?'2 клетки':'4 клетки')+'</button>':'')+'</div>'}
+if(mode===1&&!s.b.some(b=>T[b.k][4]))html+='<div class="card">Рабочих мест пока нет. Постройте огород или лесопилку.</div>';
+if(mode===2){let sum=0;s.q.forEach(({i,k,l},j)=>{sum+=l;html+='<div class="card"><b>'+(j+1)+'. '+T[k][0]+' · '+pos(i)+'</b><small>Работы '+l+' · '+(s.n?'через '+Math.ceil(sum/s.n)+' мес.':'Нет строителей')+'</small>'+(j?'<button onclick="queue('+j+',true)">↑ Выше</button> ':'')+'<button onclick="queue('+j+',false)">Отменить заказ</button></div>'});html+='<div class="card"><b>Казарма · Стражник</b><small>1 крестьянин · 10 золота</small>'+(count(5)?buttons(-2,s.t,s.pop):'Сначала постройте казарму')+'</div>'}
+put('list',html);el('list').scrollTop=scroll;put('forecast','<small>За месяц'+(s.grain||e.grain?' · Урожай '+s.grain+' + '+e.grain:'')+'</small><br>'+fmt(e.r,true));put('log',s.log.slice(0,5).join('<br>'));el('undo').disabled=!h.length;draw()}
+let seed=123,rnd=()=> (seed=seed*16807%2147483647)/2147483647;
+let land='<defs><radialGradient id="g"><stop stop-color="#baca7d"/><stop offset="1" stop-color="#739244"/></radialGradient></defs><rect width="840" height="472" fill="url(#g)"/>';
+for(let i=0;i<1200;i++)land+='<path d="M'+(rnd()*840|0)+' '+(rnd()*472|0)+'l-2 -4 3 3 2 -4" stroke="'+(rnd()>.5?'#dae281':'#587431')+'" opacity=".4" fill="none"/>';
+let river='M-8 -10Q130 78 38 180T45 350T53 500';for(let [w,c] of [[57,'#bca574'],[46,'#417d81'],[37,'#60a3a4']])land+='<path d="'+river+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+land+='<path d="M0 197 Q230 172 428 237T850 362" stroke="#c4aa6b" stroke-width="16" fill="none"/>';
+for(let i=0;i<10;i++)land+='<rect x="'+i*6+'" y="182" width="6" height="26" fill="#bd9057" stroke="#745130"/>';
+let trees=[];for(let n=0;n<350;n++){let x=rnd()*850|0,y=rnd()*502|0;if(x<104||Math.abs(x-428)+2*Math.abs(y-236)<415||x>710&&y<125||Math.abs(y-365)<17&&x>680)continue;trees.push([x,y])}
+for(let [x,y] of trees.sort((a,b)=>a[1]-b[1]))land+='<g transform="translate('+x+' '+y+') scale('+(rnd()*.65+.65)+')"><ellipse cx="5" rx="14" ry="5" opacity=".17"/><path d="M0 0V-16" stroke="#735130" stroke-width="4"/><path d="M0-43L-13-18H-8L-16-6Q0 1 16-6L8-18H13Z" fill="'+['#365938','#547433','#3f683a','#7a8a38'][rnd()*4|0]+'" stroke="#405632"/><path d="M0-42L-13-18H-8L-16-6L-3-12Z" fill="#d8df69" opacity=".39"/></g>';
+for(let i=0;i<28;i++)land+='<g transform="translate('+(726+rnd()*115)+' '+(20+rnd()*100)+')"><path d="M-20 0L-9-17 5-21 21-3 2 6Z" fill="#868c7d" stroke="#545948"/><path d="M-20 0L-9-17 5-21 1-5Z" fill="#c1c1a7"/></g>';
+const rects={1:'25 110 370 230',13:'410 40 415 313',14:'828 0 426 390',2:'0 424 420 368',3:'428 430 381 361',4:'816 420 438 375',5:'0 830 421 410',6:'422 842 406 386',0:'830 796 424 458'};
+function sprite(k,x,y,w,h,cls=''){return '<svg class="'+cls+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" overflow="hidden" viewBox="'+rects[k]+'" preserveAspectRatio="none"><use href="#atlas"/></svg>'}
+function thumb(k){return rects[k]?sprite(k,0,0,62,60,'thumb'):T[k][1]+' '}
+function point(i){let [x,y]=xy(i);return [428+(x-y)*35,236+(x+y-10)*17.5]}
+function draw(){
+let a='',hits='',o='';
+for(let i=0;i<121;i++){
+ let [X,Y]=point(i),b=at(s.b,i),q=at(s.q,i),p='M'+X+' '+(Y-17.5)+'l35 17.5 -35 17.5 -35 -17.5Z';
+ a+='<path d="'+p+'" fill="'+(q?'#bb884988':i%2?'#fff7ab11':'#42591a0d')+'"/>';
+ let grow=options.some(v=>v.add.includes(i));
+ hits+='<path d="'+p+'" class="cell '+(b&&sel===b.i?'sel ':'')+(grow?'grow':'')+'" onclick="cell('+i+')"><title>'+pos(i)+' · '+(grow?'Расширить':q?T[q.k][0]:b?T[b.k][0]:'Свободно')+'</title></path>';
+}
+for(let b of [...s.b].sort((a,b)=>point(a.i)[1]-point(b.i)[1])){
+ let {k,w}=b,c=cells(b),X=0,Y=0;
+ for(let i of c){let [x,y]=point(i);X+=x/c.length;Y+=y/c.length}
+ let width=k===0?84:k===13?104:k===14?138:68,height=k===1?36:k===13?60:k===14?109:k===0?88:59;
+ o+='<g transform="translate('+X+' '+Y+')"><ellipse rx="29" ry="12" opacity=".22"/>';
+ if(rects[k]){let flip=k===13&&Math.abs(c[0]-c[1])===1;
+ o+='<g transform="scale('+(flip?-1:1)+' 1)">'+sprite(k,-width/2,17.5*Math.sqrt(c.length)-height,width,height)+'</g>'}
+ else o+='<text text-anchor="middle" font-size="32" y="6">'+T[k][1]+'</text>';
+ if(T[k][4])o+='<g transform="translate(0 '+(16*Math.sqrt(c.length))+')"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#25372e"/><text y="4" font-size="12" text-anchor="middle" fill="white">'+w+'/'+T[k][4]+'</text></g>';
+ o+='</g>'
+}
+s.q.forEach((q,j)=>{for(let i of cells(q)){if(at(s.b,i))continue;let [x,y]=point(i);o+='<g transform="translate('+x+' '+y+')"><path d="M-23 3V-15L20 3V-15L-23 3" stroke="#70512e" stroke-width="4" fill="none"/><circle cy="-6" r="13" fill="#443620" stroke="#ffe794"/><text y="-1" text-anchor="middle" fill="white">'+(j+1)+'</text></g>'}});
+put('map',land+a+o+hits)}
+init()
+</script></html>
