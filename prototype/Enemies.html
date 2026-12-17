@@ -1,0 +1,33 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дубравное · Противники</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top,#253e36,#0c1919);color:#f4ead7;font:15px/1.45 system-ui;margin:0;min-height:100vh}main{max-width:1100px;margin:auto;padding:3vw}header,nav,#names,.stats{display:flex;align-items:center;justify-content:space-between;gap:6px}small{color:#d9bb80;letter-spacing:2px;font-size:11px}h1,h2,h3{font:normal 36px Georgia;margin:4px 0}h2{font-size:26px;color:var(--accent)}h3{font-size:20px}button{background:#243932;border:1px solid #526458;color:inherit;padding:10px;border-radius:5px;cursor:pointer;font:inherit;flex:1}button:hover{border-color:var(--accent)}button[aria-pressed=true]{background:var(--accent);color:#142321}nav{min-width:46%}figure{margin:16px 0;border:1px solid #836f4a;border-radius:8px;overflow:hidden;background:#20332f}figcaption{padding:12px 16px}#art{display:block;width:100%;cursor:pointer;background:radial-gradient(ellipse at 50% 75%,#c5cb91,#85965d 70%,#52653d)}#names{align-items:stretch;gap:3px;padding:4px}#names button{font-size:14px;min-width:0;padding:6px 0}em{display:block;font:12px Georgia;opacity:.75;margin-bottom:3px}section{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}article,aside{padding:16px;border:1px solid #41584c;border-radius:7px;background:#1a302b}p{margin:6px 0;color:#d6dfd2}b{color:var(--accent)}.stats{margin:10px 0;flex-wrap:wrap}.stats span{font-size:13px;color:#c6d4c7}.stats b{font-size:17px}aside{margin-top:12px}#hint{font-size:12px;color:#acc1b6;margin-top:10px}
+@media(max-width:740px){header{display:block}nav{margin-top:10px}section{grid-template-columns:1fr}#names button{font-size:11px;overflow-wrap:anywhere}article,aside{padding:10px}h1{font-size:28px}}
+</style>
+<main><header><div><small>HEX LORDS　 /　 ДУБРАВНОЕ</small><h1>Противники</h1></div><nav></nav></header>
+<figure><figcaption></figcaption><img id="art"><div id="names"></div></figure>
+<section aria-live="polite"><article id="unit"></article><article id="counter"></article></section>
+<aside></aside><div id="hint">Выбери бойца на рисунке или под ним. I–V — ступени угрозы. Характеристики указаны на одного бойца, мораль — на отряд. Пробный баланс.</div></main>
+<script src="Factions.js"></script><script>
+const q=s=>document.querySelector(s),roman=['I','II','III','IV','V'];
+let faction=0;
+function buttons(root,labels,selected,fn){
+ q(root).replaceChildren(...labels.map((label,i)=>{const b=document.createElement('button');b.innerHTML=label;b.setAttribute('aria-pressed',i===selected);b.onclick=()=>fn(i);return b}))
+}
+function pick(i){
+ const list=factions[faction][7], [name,kit,hp,hit,def,morale,role,answer]=list[i];
+ buttons('#names',list.map((v,j)=>'<em>'+roman[j]+'</em>'+v[0]),i,pick);
+ q('#unit').innerHTML='<h2>'+name+'</h2>'+kit+'<div class="stats">'+['HP','Урон','Защита','Мораль'].map((s,k)=>'<span>'+s+' <b>'+[hp,hit,def,morale][k]+'</b></span>').join('')+'</div><p>'+role+'</p>';
+ q('#counter').innerHTML='<small>ОБОРОНА</small><h3>Как остановить</h3><p>'+answer+'</p>'
+}
+function openFaction(i){
+ faction=i;const [name,file,color,title,goal,raid,plan,list]=factions[i];
+ document.body.style.setProperty('--accent',color);
+ buttons('nav',factions.map(v=>v[0]),i,openFaction);
+ q('figcaption').innerHTML='<b>'+title+'</b>　'+goal;
+ q('#art').src=file+'.png';q('#art').alt=list.map(v=>v[0]).join(', ');
+ q('aside').innerHTML='<small>ПРИМЕР НАБЕГА</small><h3>'+raid+'</h3><p>'+plan+'</p>';pick(4)
+}
+q('#art').onclick=e=>{const x=e.offsetX/e.currentTarget.clientWidth;pick([[.18,.39,.58,.78,1.1],[.17,.36,.58,.79,1.1],[.19,.39,.59,.79,1.1]][faction].findIndex(v=>x<v))};
+openFaction(0)
+</script></html>

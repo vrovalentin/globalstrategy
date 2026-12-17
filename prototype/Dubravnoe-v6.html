@@ -1,0 +1,287 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дубравное v0.6 · HEX LORDS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182422;color:#ede6d2;font:14px system-ui}header,section,nav,footer,.line{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-wrap:wrap}header,section,nav,footer{padding:9px 12px;border-bottom:1px solid #675d42}header{background:linear-gradient(#33433d,#202d29)}h1{font:23px Georgia;margin:0;color:#ffdf9b}small{font-size:11px;color:#bdc6b5}button{cursor:pointer;background:#35463d;color:inherit;border:1px solid #68684e;border-radius:5px;padding:7px 10px;font:inherit}button:hover,.on{border-color:#efca83;background:#5a5739}button:disabled{opacity:.45;cursor:default}#res{background:#23322e;font-weight:600}#res span{white-space:nowrap}#map{display:block;width:100%;max-height:49vh;background:#819755}.cell{stroke:#fff7cc55;fill:#ffffff01;cursor:pointer}.off .cell{stroke:none}.cell:hover,.cell.sel{fill:#ffed954d;stroke:#fff4a5;stroke-width:2}#msg{background:#263831;padding:8px 12px;font-size:13px;color:#ebdaac;min-height:34px}nav{justify-content:flex-start;padding:6px 10px}nav button{flex:auto}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(207px,100%),1fr));gap:6px;padding:8px;max-height:27vh;overflow:auto;scrollbar-color:#918460 #23332a}.card{text-align:left;padding:9px;background:#2d3d35;border:1px solid #53614f;border-radius:5px}.card.on{background:#514f33;border-color:#eabc65}.card b{color:#f3d79f}.card small{display:block;margin:4px 0;font-size:12px}.card button{padding:3px 10px}footer{background:#202f2a;border-top:1px solid #897449;position:sticky;bottom:0}#end{background:linear-gradient(#af8443,#80542b);border-color:#e3bb76;font:bold 16px Georgia;padding:10px 15px}#log{padding:8px 12px;color:#b6bda9;font-size:12px}#people button{padding:3px 11px}em{color:#f6a888;font-style:normal}@media(min-width:1060px){main{display:grid;grid-template-columns:1fr 330px}svg{max-height:72vh}#list{max-height:54vh}aside{border-left:1px solid #756645}}@media(max-width:550px){body{font-size:12px}header,section,nav,footer{padding:6px;gap:5px}button{padding:6px}h1{font-size:19px}#end{font-size:14px;padding:9px}#list{grid-template-columns:1fr 1fr}}
+.bar{width:100%;height:6px;border-radius:4px;overflow:hidden;display:flex}.thumb{background:transparent;width:62px;height:60px;float:left;margin-right:9px;filter:drop-shadow(0 3px 2px #1117)}.cell.grow,.off .cell.grow{fill:#c5ff86aa;stroke:#fff5bc;stroke-width:2}.cell.grow:hover{fill:#fff7a5}.card{display:flow-root}.card small{line-height:1.42}#people small{font-size:12px}#list{grid-template-columns:repeat(auto-fit,minmax(min(234px,100%),1fr))}#map{max-height:45vh}.card b{font-size:14px}#msg button{padding:2px 7px}@media(min-width:1060px){#map{max-height:72vh}}@media(max-width:520px){.thumb{width:50px;height:50px}}dialog{background:#1d302b;color:#eee9d8;border:1px solid #baa063;border-radius:12px;width:min(440px,94vw);padding:0;max-height:94dvh;box-shadow:0 22px 90px #0009}dialog::backdrop{background:#09171399;backdrop-filter:blur(3px)}#report{padding:20px 23px 12px;background:radial-gradient(ellipse at top,#344e40,transparent 60%)}#report h2{font:29px Georgia;color:#ffe2a0;margin:6px 0}#report small{letter-spacing:1.6px;color:#dfc893}#report table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}#report td,#report th{text-align:right;padding:6px 2px;border-bottom:1px solid #ffffff14}#report td:first-child,#report th:first-child{text-align:left}#report th{font-weight:400;font-size:12px;color:#bdcabf}#report .up{color:#b5e793}#report .down{color:#ffaf93}#report .zero{color:#9eafa5}#report p{margin:7px 0;line-height:1.45;font-size:13px}#report .summary{background:#12251f88;padding:6px 12px;border-left:2px solid #dfb874}#summary form{padding:0 22px 18px}#summary button{width:100%;background:#b18a49;color:#151e18;font-weight:700;padding:11px;border-color:#d9b779}#summary button:hover{background:#dbb779}#date{border:0;background:transparent}#date:hover{color:#ffda89}.garrison{grid-column:1/-1}.garrison small{font-size:13px;margin:7px 0}.garrison .line{clear:both}.garrison button{padding:7px 12px}.garrison .thumb{width:85px;height:78px}#tabs button{padding:7px 4px}#list:has(.garrison){display:block;max-height:40vh}.garrison+.garrison{margin-top:6px}#map .cell{stroke-opacity:.75}@media(max-width:390px){#tabs{gap:2px;padding:5px 2px}#tabs button{font-size:11px}}#gear{width:min(640px,96vw);padding:13px}h3{font:19px Georgia;color:#efce8a;margin:9px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:8px 0}.metrics span{padding:6px;background:#162521;text-align:center;font-size:11px;color:#bacbbf}.metrics strong{display:block;color:#ffdfa1;font-size:16px}.equip,.orders{display:grid;grid-template-columns:1fr 1fr;gap:6px}.equip button{display:block;width:100%;text-align:left;margin-top:4px;padding:7px;font-size:13px}.equip button:disabled{opacity:.7}.equip small,.bill small{display:block;line-height:1.5}.equip .on,.gold{background:#735631;border-color:#ffdc92;color:#fff1ca}.bill{position:sticky;bottom:-13px;background:#192923;padding:10px 4px;border-top:1px solid #8b794d;margin-top:10px}.bill .line{margin-top:8px}.garrison .orders button{padding:7px 4px}#list:has(.garrison){max-height:49vh}#camp{color:#f3d292}#list .garrison .line{gap:4px}.squadmeters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.squadmeters>div{background:#152420;border:1px solid #53614f;border-radius:5px;padding:8px;color:#ebefdc;font-size:12px}.squadmeters b{display:block;font-size:17px;color:#ffe1a2}.squadmeters i{display:block;height:6px;margin:6px 0;border-radius:4px;background:linear-gradient(to right,var(--shade) var(--val),#435049 var(--val))}.squadmeters small{margin:0;font-size:11px}.fighter{font-size:12px;margin:7px 0}.fighter b{color:#f9d997}.parade{background:radial-gradient(ellipse at center,#93a266,#657c4d 58%,#394c35);border:1px solid #8f9463;border-radius:6px;margin:7px 0;overflow:hidden}.parade div{text-align:center;font-size:12px;letter-spacing:.4px;padding:4px;background:#172820de;color:#fbe6ac}#gear .parade svg{max-height:112px}#list:has(.garrison){max-height:54vh}#gear .bill{position:static}#gear .squadmeters{margin:4px 0}</style>
+<svg width="0" height="0" style="position:absolute"><defs><image id="atlas" href="Buildings.png" width="1254" height="1254"/><image id="extra" href="Buildings-extra.png" width="1536" height="1024"/><image id="smith" href="Smithies.png" width="1774" height="887"/><image id="men" href="Squad.png" width="2172" height="724"/></defs></svg><header><div><small>H E X　L O R D S</small><h1>Дубравное</h1></div><button id="date" title="Сводка на начало хода" onclick="showReport()"></button><button onclick="init()">↻ Заново</button></header>
+<section id="res"></section><main><div><section><small>РАВНИНА　·　11 × 11</small><div><button onclick="el('map').classList.toggle('off')">▦ Сетка</button> <button onclick="demo()">Пример застройки</button> <button onclick="window.open('Arena.html','_blank')">⚔ Стенка на стенку</button> <button onclick="camp()" id="camp">Учебный лагерь</button></div></section>
+<svg viewBox="0 0 840 472" id="map"></svg><div id="msg"></div></div>
+<aside><section id="people"></section><nav id="tabs"></nav><div id="list"></div></aside></main>
+<footer><div id="forecast"></div><button id="undo" onclick="back()">↶ Отменить</button><button id="end" onclick="turn()">Завершить ход ❯</button></footer><div id="log"></div>
+<dialog id="summary" aria-labelledby="heading"><div id="report"></div><form method="dialog"><button autofocus>К поселению　→</button></form></dialog>
+<dialog id="gear"></dialog><script src="Infantry.js"></script><script>
+const el=id=>document.getElementById(id),put=(id,v)=>el(id).innerHTML=v,ico=['Зол. ','🌾','Дер. ','Кам. ','🛠️','Жел. ','Кожа '],months='Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь Январь Февраль'.split(' ');
+const T=[
+['Ратуша','🏛️',[],0,0,'Центр поселения · без жилых мест'],
+['Огород','🌱',[0,0,5,0,1],2,2,'Еда по сезонам · 5 / 5 / 3 / 1'],
+['Лесопилка','Дер. ',[5,0,0,0,2],3,3,'+6 дерева на работника'],
+['Хижина','🏠',[0,0,6,2,1],3,0,'+5 мест для жителей'],
+['Каменоломня','Кам. ',[10,0,8,0,3],5,3,'+4 камня на работника'],
+['Казарма','🛡️',[30,0,12,6,3],7,0,'Отряды по 3–12 крестьян'],
+['Кузница','⚒️',[20,0,10,5,0],8,2,'2 дерева и 1 железо → 2 инструмента'],
+['Шахта','⛏️',[15,0,10,5,0],5,3,'+3 железа на работника'],
+['Амбар','🌾',[5,0,8,2,1],3,0,'+200 мест для еды'],
+['Рынок','Зол. ',[20,0,12,4,2],5,2,'+5 золота на торговца · продажа кожи'],
+['Башня','🏰',[10,0,8,6,2],5,0,'Дозор · бой отключён'],
+['Частокол','Дер. ',[0,0,3],1,0,'Секция стены'],
+['Алтарь','🕯️',[25,0,5,10,1],5,0,'Мораль пока отключена'],
+['Огород+','🌾',[10,0,8,3,2],4,4,'Еда и урожай в сентябре'],
+['Ферма','🏡',[25,0,15,8,4],6,8,'Еда и повышенный урожай'],
+['Оружейная кузница','', [25,0,10,5,0,3],8,0,'Требуются кузница и лесопилка'],
+['Кузница доспехов','',[35,0,12,8,0,5],10,0,'Требуется оружейная кузница']];
+let s,h=[],mode=0,pick=0,sel=-1;
+const count=k=>s.b.filter(b=>b.k===k).length,used=()=>s.b.reduce((a,b)=>a+b.w,0),free=()=>s.pop-used()-s.n-s.g,cap=()=>200+200*count(8),fmt=(r,d=false)=>r.map((v,i)=>v?ico[i]+(d&&v>0?'+':'')+v:'').filter(Boolean).join('　')||'—',aff=k=>T[k][2].every((v,i)=>s.r[i]>=v),pay=(k,a)=>T[k][2].forEach((v,i)=>s.r[i]+=a*v),pos=i=>String.fromCharCode(65+i%11)+(1+Math.floor(i/11)),say=t=>put('msg',t);
+function init(){if(s&&!confirm('Начать заново?'))return;active=0;quantity=3;s={half:0,pop:15,r:[200,150,30,20,20,0,0],m:0,n:0,g:0,units:[],b:[{i:60,k:0,w:0}],q:[],grain:0,log:['В долину прибыли 15 крестьян.']};h=[];s.start=snapshot();s.notes=[];tab(0);showReport()}
+function save(){h.push(structuredClone(s));if(h.length>60)h.shift()}
+function back(){active=0;if(h.length){s=h.pop();tab(mode);say('Действие отменено.')}}
+function tab(m){target=null;options=[];mode=m;sel=-1;pick=0;render();el('list').scrollTop=0;say(['Выберите здание, затем свободную клетку на карте.','Выберите готовое здание и назначьте рабочих.','Каждый строитель выполняет 1 единицу работы за месяц.','Сформируйте отряд из свободных крестьян. В казарме отряды получают по 10 опыта за месяц.'][m])}
+function choose(k){if(locked(k))return say(locked(k));tab(0);pick=k;render();say(T[k][0]+' · '+fmt(T[k][2])+' · Укажите место на карте.')}
+function order(i,k,c=[i]){if(locked(k)||c.some(occupied))return say(locked(k)||"Клетка занята отрядом.");if(!aff(k))return say('Не хватает ресурсов. Нужно '+fmt(T[k][2]));save();pay(k,-1);s.q.push({i,k,c,l:T[k][3]});tab(2);say('В очереди · '+T[k][0]+(s.n?'':' · Назначьте строителей.'))}
+let options=[];
+const cells=b=>b.c||[b.i],at=(arr,i)=>arr.find(b=>cells(b).includes(i)),xy=i=>[i%11,Math.floor(i/11)];
+function expand(i,k){
+ if(!aff(k))return say('Нужно '+fmt(T[k][2]));
+ let old=cells(at(s.b,i));options=[];
+ for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+ let add=old.map(j=>{let [x,y]=xy(j);x+=dx;y+=dy;return x<0||x>10||y<0||y>10?-1:x+y*11});
+ if(add.every(j=>j>=0&&!at(s.b,j)&&!at(s.q,j)&&!occupied(j)))options.push({i,k,add,c:old.concat(add)})
+ }
+ sel=i;render();say(options.length?'Выберите подсвеченное направление расширения · '+T[k][0]+' · '+fmt(T[k][2])+' <button onclick="tab(1)">Отмена</button>':'Нет свободного места для расширения.')
+}
+function cell(i){
+ if(target!==null)return sendTo(i);
+ if(occupied(i)){let j=s.units.findIndex(u=>u.tile===i);tab(3);selectUnit(j);return}
+
+ if(options.length){let opt=options.find(o=>o.add.includes(i));if(opt)order(opt.i,opt.k,opt.c);return}
+ let q=at(s.q,i),b=at(s.b,i);
+ if(pick&&(q||b))return say('Клетка занята. Выберите свободную.');
+ if(b){tab(b.k===5?3:1);sel=b.i;render();say(T[b.k][0]+' · '+pos(b.i)+' · Клеток '+cells(b).length);return}
+ if(q)return tab(2);if(pick)order(i,pick);else say(pos(i)+' · Свободно. Выберите здание в разделе «Строить».')
+}
+function demo(){if(s.m||s.q.length||s.b.length>1)return say('Пример доступен на старте.');let n=h.length;save();s.n=5;for(let [i,k] of [[70,1],[47,2],[82,1],[40,4]])order(i,k);h.splice(n+1);say('5 строителей за март закончат огород и лесопилку.')}
+function step(i,d){let b=s.b.find(b=>b.i===i);if(d>0&&!free())return;save();if(i===-1)s.n+=d;else b.w+=d;render()}
+function buttons(i,n,max){return '<span><button onclick="step('+i+',-1)" '+(!n?'disabled':'')+'>−</button>　'+n+'　<button onclick="step('+i+',1)" '+(!free()||n>=max?'disabled':'')+'>+</button></span>'}
+function queue(j,up){save();if(up)[s.q[j-1],s.q[j]]=[s.q[j],s.q[j-1]];else pay(s.q.splice(j,1)[0].k,1);render()}
+function economy(){let r=[0,-s.pop,0,0,0,0,0],grain=0,m=s.m%12;for(let {k,w} of s.b){if([1,13,14].includes(k))r[1]+=w*[5,5,3,1][Math.floor(m/3)];if((k===13||k===14)&&m<6)grain+=w*(k===13?13:16);if(k===2)r[2]+=6*w;if(k===4)r[3]+=4*w;if(k===7)r[5]+=3*w;if(k===9)r[0]+=5*w}
+if(m===6)r[1]+=s.grain;for(let b of s.b.filter(b=>b.k===6)){let n=Math.min(b.w,Math.floor((s.r[2]+r[2])/2),s.r[5]+r[5]);r[2]-=2*n;r[5]-=n;r[4]+=2*n}return {r,grain}}
+function snapshot(){return [...s.r,s.pop,5*count(3),s.g]}
+function growth(beds,food){
+ const open=Math.max(0,beds-s.pop);
+ if(!open||food<=0)return {gain:0,half:s.half};
+ return {gain:Math.floor((open+s.half)/2),half:(open+s.half)%2}
+}
+function upcomingBeds(){
+ let work=s.n,beds=count(3)*5;
+ for(const q of s.q){work-=q.l;if(work<0)break;if(q.k===3)beds+=5}
+ return beds
+}
+function showReport(){
+ const now=s.start,prev=s.previous,labels=['Золото','Еда','Дерево','Камень','Инструменты','Железо','Кожа','Жители','Жилые места','В отрядах'];
+ let rows=now.map((v,i)=>{
+ const d=prev?v-prev[i]:0;
+ return '<tr><td>'+labels[i]+'</td>'+(prev?'<td class="zero">'+prev[i]+'</td>':'')+'<td><b>'+v+'</b></td><td class="'+(d>0?'up':d<0?'down':'zero')+'">'+(d>0?'+'+d:d<0?'−'+(-d):'—')+'</td></tr>'
+ }).join('');
+ let open=now[8]-now[7],note=open<0?'Не хватает мест для '+(-open)+' жителей.':open===0?'Все места заняты.':'Свободных мест в хижинах — '+open+'.';
+ let info=prev?s.notes.join(' · '):s.demo?'Учебный лагерь · усиленные запасы':'В долину прибыли 15 крестьян. Постройте четыре хижины, чтобы население начало расти.';
+ put('report','<small>ДУБРАВНОЕ　 /　 ГОД '+(1+Math.floor(s.m/12))+'</small><h2 id="heading">Ход '+(s.m+1)+' · '+months[s.m%12]+'</h2><div>'+(prev?'Итоги за месяц · '+months[(s.m+11)%12]:'Основание поселения')+'</div><table><thead><tr><th>Показатель</th>'+(prev?'<th>Было</th>':'')+'<th>Сейчас</th><th>Изменение</th></tr></thead><tbody>'+rows+'</tbody></table><div class="summary"><p>'+note+' '+(open<=0?'Рост приостановлен.':now[1]===0?'Для роста нужна еда.':'')+'</p>'+(info?'<p>'+info+'</p>':'')+'</div>');
+ el('summary').showModal()
+}
+function turn(){save();let {r,grain}=economy(),m=s.m%12,a=[months[m],fmt(r,true)];s.grain=m===6?0:s.grain+grain;r.forEach((v,i)=>s.r[i]+=v);if(s.r[1]<0)a.push('Не хватило еды '+(-s.r[1]));if(s.r[1]>cap())a.push('Потеряно еды '+(s.r[1]-cap()));s.r[1]=Math.max(0,Math.min(s.r[1],cap()));for(let u of s.units)if(u.tile===null){let earned=trainSquad(u);if(earned)a.push('Отряд '+u.id+' · тренировка +'+earned+' опыта на отряд')}else if(u.state==='Атака')advance(u);
+let work=s.n;while(work&&s.q.length){let q=s.q[0],u=Math.min(work,q.l);work-=u;q.l-=u;if(!q.l){let b=s.b.find(b=>b.i===q.i);if(b){b.k=q.k;b.c=q.c}else s.b.push({i:q.i,k:q.k,c:q.c,w:0});a.push('Готово · '+T[q.k][0]);s.q.shift()}}
+let beds=count(3)*5,open=Math.max(0,beds-s.pop),g=growth(beds,s.r[1]);
+if(open&&s.r[1]>0)a.push('Прирост +'+g.gain+' ('+open+' ÷ 2'+(s.half?' + 0,5':'')+(g.half?', остаток 0,5':'')+')');
+s.half=g.half;s.pop+=g.gain;s.previous=s.start;s.start=snapshot();s.notes=a.slice(2);
+a[1]=fmt(s.r.map((v,i)=>v-s.previous[i]),true);
+s.m++;s.log.unshift(a.join(' · '));tab(mode===3?3:1);say(s.log[0]);showReport()}
+let active=0,target=null,quantity=3,draft;
+const locked=k=>k===15&&(!count(2)||!count(6))?T[15][5]:k===16&&!count(15)?T[16][5]:'';
+const occupied=i=>s.units.some(u=>u.tile===i),empty=i=>i>=0&&i<121&&!at(s.b,i)&&!at(s.q,i)&&!occupied(i);
+const action=(label,code,disabled=false,cls='')=>'<button class="'+cls+'" onclick="'+code+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+function trade(){return action('Купить 1 кожу за 2 золота','leather()',s.r[0]<2)}
+function leather(){if(!count(9)||s.r[0]<2)return;save();s.r[0]-=2;s.r[6]++;render();if(el('gear').open)equipment()}
+function camp(){
+ if(s.m||s.b.length>1||s.q.length)return;
+ save();s.r=[400,400,180,100,120,140,50];s.demo=true;quantity=9;s.n=0;
+ for(let [k,i] of [[5,70],[2,36],[6,38],[15,41],[16,63],[9,85],[8,92],[3,24],[3,26],[3,28]])s.b.push({i,k,w:0});
+ s.start=snapshot();s.log=['Учебный лагерь · усиленные запасы'];tab(3);say('Учебная партия · «Отменить» вернёт обычный старт.')
+}
+function reinforcementCost(u){
+ return s.r.map((_,i)=>(weapons[u.w][1][i]||0)+(bodyArmor(u)[1][i]||0))
+}
+function reinforce(){
+ const u=s.units[active]
+ if(!u||u.tile!==null||u.n>=12||free()<1)return
+ const cost=reinforcementCost(u)
+ if(cost.some((v,i)=>v>s.r[i]))return
+ save();s.g++;s.r=s.r.map((v,i)=>v-cost[i]);reinforceSquad(u,u.n+1)
+ selectUnit(active)
+}
+function recruit(home,n){
+ if(!Number.isInteger(n)||n<3||n>12||n>free()||!s.b.some(b=>b.k===5&&b.i===home))return;
+ save();s.g+=n;active=s.units.length;
+ s.units.push({id:active+1,n,home,tile:null,state:'В казарме',stance:1,w:0,a:0,xp:0,damage:0,morale:50});
+ quantity=3;selectUnit(active)
+}
+function selectUnit(j){active=j;target=null;render();el('list').scrollTop=0;say('Отряд '+(j+1)+' · '+s.units[j].state)}
+function neighbors(i){return [i-11,i+1,i+11,i-1].filter(j=>j>=0&&j<121&&Math.abs(i%11-j%11)<=1)}
+function route(start,goal){
+ let q=[[start]],seen=new Set([start]);
+ for(let path of q){let i=path.at(-1);if(goal(i))return path;
+ for(let j of neighbors(i))if(empty(j)&&!seen.has(j)){seen.add(j);q.push([...path,j])}}
+}
+function squadCommand(op){
+ let u=s.units[active];if(!u)return;target=null;
+ if(op===1){target=active;draw();say('Укажите свободную клетку для атаки. Врагов в этом макете пока нет. <button onclick="selectUnit(active)">Отмена</button>');return}
+ if(op===0){
+ let out=neighbors(u.home).find(empty);if(out===undefined)return say('Выходы из казармы заняты.');
+ save();u.tile=out;u.state='Готов'
+ }else if(op===2){
+ let p=route(u.tile,i=>neighbors(u.home).includes(i));if(!p)return say('Путь назад перекрыт.');
+ save();u.tile=p[Math.min(1,p.length-1)];u.state='Отступление'
+ }else if(op===3){save();u.state='Держит позицию'}
+ else if(op===4){if(!route(u.tile,i=>neighbors(u.home).includes(i)))return say('Путь к казарме перекрыт.');save();u.tile=null;u.state='В казарме'}
+ u.goal=null;selectUnit(active)
+}
+function advance(u){let p=route(u.tile,i=>i===u.goal);if(!p){u.state='Путь закрыт';return}u.tile=p[Math.min(1,p.length-1)];if(u.tile===u.goal)u.state='Держит позицию'}
+function sendTo(i){
+ let u=s.units[target];if(!empty(i)||!route(u.tile,j=>j===i))return say('Цель недоступна. Выберите свободную клетку. <button onclick="selectUnit(active)">Отмена</button>');
+ save();u.goal=i;u.state='Атака';selectUnit(active);say('Атака · цель '+pos(i)+' · 1 клетка за ход')
+}
+function ranks(n){
+ const rows=n<5?1:n<9?2:3;
+ return Array.from({length:rows},(_,i)=>Math.floor(n/rows)+(i<n%rows?1:0));
+}
+function formation(u){
+ const rows=ranks(u.n),cut=[0,434,869,1303,1738][u.a],parts=[];
+ for(let r=rows.length-1;r>=0;r--){
+ const offset=r-(rows.length-1)/2;
+ for(let col=0;col<rows[r];col++){
+ const x=(col-(rows[r]-1)/2)*49+offset*10,y=-offset*infantry(u).gap*.5;
+ if(u.w>=5){parts.push(archerSVG(u,x,y));continue}
+ parts.push('<g transform="translate('+x+' '+y+')"><ellipse rx="19" ry="5" fill="#112014" opacity=".48"/><svg x="-23" y="-72" width="46" height="77" viewBox="'+cut+' 0 434 724" overflow="hidden"><use href="#men"/></svg>'+heldWeapon(u)+'</g>')
+ }}
+ return parts.join('')
+}
+function parade(u){
+ let line=ranks(u.n),desc=line.join(' + '),height=90+infantry(u).gap*.5*(line.length-1);
+ return '<div class="parade"><svg role="img" aria-label="Строй '+desc+'" viewBox="-120 '+(-80-infantry(u).gap*.25*(line.length-1))+' 240 '+height+'" style="height:'+height+'px;width:100%;display:block">'+formation(u)+'</svg><div>'+'Численность '+u.n+' · '+(line.length===1?'1 ряд':line.length+' ряда')+' · '+desc+'</div></div>'
+}
+function figures(){
+ return s.units.filter(u=>u.tile!==null).map(u=>{
+ let {hp,max,morale}=squadStats(u);let [x,y]=point(u.tile),color=u.id%2?'#315c97':'#963c33';
+ const extra=(ranks(u.n).length-1)*5;
+ let dots='<g transform="translate(0 -2) scale(.255)">'+formation(u)+'</g>';
+ return '<g transform="translate('+x+' '+y+')"><ellipse rx="26" ry="12" fill="#2227" stroke="#ffe795"/>'+dots+'<g transform="translate(0 '+(-6-extra)+')"><rect x="-21" y="-32" width="42" height="17" rx="5" fill="'+color+'" stroke="#ffde94"/><text fill="white" font-size="12" text-anchor="middle" y="-19">№'+u.id+' · '+u.n+'</text></g><rect x="-20" y="10" width="40" height="9" rx="2" fill="#14201b"/><rect x="-19" y="11" height="3" width="'+38*hp/max+'" fill="#92ca80"/><rect x="-19" y="15" height="3" width="'+38*morale/100+'" fill="#efc379"/></g>'
+ }).join('')
+}
+function squadStats(u){
+ const a=armor[u.a],per=Math.round((u.baseHP??100)*(100+a[3])/100),max=per*u.n;
+ return {...trainedInfantry(u),per,max,hp:Math.max(0,max-(u.damage??0))}
+}
+function stats(u){
+ const {hp,max,per,morale,hit,def,totalHit,totalDef}=squadStats(u);
+ return '<div class="squadmeters"><div>HP отряда <b>'+hp+' / '+max+'</b><i style="--val:'+100*hp/max+'%;--shade:#92ca80"></i><small>'+u.n+' × '+per+' HP</small></div><div>Мораль <b>'+morale+' / 100</b><i style="--val:'+morale+'%;--shade:#efc379"></i><small>Весь отряд</small></div></div><div class="fighter">На бойца　Урон <b>'+hit+'</b>　Защита <b>'+def+'</b>　HP <b>'+per+'</b><br>Отряд　Урон <b>'+totalHit+'</b>　Защита <b>'+totalDef+'</b></div>'
+}
+function changeStance(i){
+ const u=s.units[active];
+ if(!u||!stances[i]||i===(u.stance??1))return;
+ save();u.stance=i;render();say('Отряд '+u.id+' · '+stances[i][0]+' строй · '+stances[i][4])
+}
+function stancePanel(u){
+ return '<div class="orders">'+stances.map(([name,,,,bonus],i)=>action(name+'<small>'+bonus+'</small>','changeStance('+i+')',false,i===(u.stance??1)?'on':'')).join('')+'</div>'
+}
+function barracksPanel(){
+ const bases=s.b.filter(b=>b.k===5),u=s.units[active],left=free(),waiting=s.q.some(q=>q.k===5);
+ let html='';
+ if(u){
+ html+='<div class="card garrison"><div class="line">'+s.units.map((b,j)=>action('№'+b.id+' · '+b.n+' чел.','selectUnit('+j+')',false,j===active?'on':'')).join('')+'</div><h3>Отряд '+u.id+' · '+(u.w||u.a?'Ополчение':'Крестьяне')+'</h3><small>'+u.state+' · '+pos(u.tile??u.home)+'　'+rankFor(u.xp).name+' · опыт на бойца '+u.xp+'　'+u.n+' чел.</small><div>'+weapons[u.w][0]+' · '+bodyArmor(u)[0]+'</div>'+parade(u)+stancePanel(u)+stats(u)+'<div class="orders">'+(u.tile===null?action('К оружию!','squadCommand(0)',false,'gold')+action('Снарядить','openGear()'):action('Атаковать','squadCommand(1)')+action('Отступать','squadCommand(2)')+action('Держать позицию','squadCommand(3)')+action('В казарму','squadCommand(4)'))+'</div></div>'
+ }
+ if(u&&u.tile===null){
+ const cost=reinforcementCost(u),total=squadPool(u)
+ html+='<div class="card garrison"><b>Опыт отряда · '+total+'</b><small>Тренировка до '+experienceRanks[1].min+' на бойца · +10 за ход</small>'
+ if(u.n<12)html+='<small>Крестьянин · 0 опыта. После пополнения · '+Math.floor(total/(u.n+1))+' на бойца. Снаряжение · '+fmt(cost)+'</small>'+action('Пополнить +1','reinforce()',left<1||cost.some((v,i)=>v>s.r[i]))
+ html+='</div>'
+ }
+ if(bases.length){
+ let home=bases.some(b=>b.i===sel)?sel:bases[0].i;
+ html+='<div class="card garrison"><div class="line"><b>Набор · '+pos(home)+'</b><small>Свободно '+left+'</small></div>'+(bases.length>1?bases.map(b=>action(pos(b.i),'sel='+b.i+';render()',false,b.i===home?'on':'')).join(''):'')+parade({n:quantity,a:0})+'<div class="line"><span>'+action('−','quantity--;render()',quantity<=3)+'　'+quantity+'　'+action('+','quantity++;render()',quantity>=12)+'</span>'+action('Создать отряд','recruit('+home+','+quantity+')',quantity>left,'gold')+'</div><small>3–12 крестьян без снаряжения. '+(quantity>left?'Освободите ещё '+(quantity-left)+' чел.':'Набор сразу, без платы.')+'</small></div>'
+ }
+ html+='<div class="card garrison">'+thumb(5)+'<b>Казарма · '+bases.length+'</b><small>'+fmt(T[5][2])+' · 7 ед. труда</small><div class="line">'+action(bases.length?'Ещё казарма':'Построить казарму','choose(5)')+(waiting?action('К стройке','tab(2)'):'')+'</div></div>';
+ for(let k of [15,16])html+='<div class="card garrison">'+thumb(k)+'<b>'+T[k][0]+'</b><small>'+(count(k)?'Построена':locked(k)||fmt(T[k][2]))+'</small>'+(!count(k)?s.q.some(q=>q.k===k)?'Строится':action('Построить','choose('+k+')',!!locked(k)):'')+'</div>';
+ return html
+}
+function openGear(){let u=s.units[active];if(!u||u.tile!==null)return;draft={...u};equipment();el('gear').showModal()}
+function gate(key,i){
+ if(!i)return '';
+ if(key==='a'&&i===1&&draft.w>=5)return 'Стрелки без щитов';
+ if(key==='w'){let k=weapons[i][3];return count(k)?'':'Нужна '+T[k][0].toLowerCase()}
+ if(!count(16))return 'Нужна кузница доспехов';
+ return draft.xp<armor[i][5]?'Опыт от '+armor[i][5]:''
+}
+function price(){
+ let u=s.units[active];
+ const addShield=draft.a>0&&u.w>=5&&draft.w<5;
+ const kit=draft.a!==u.a?bodyArmor(draft)[1]:addShield?armor[1][1]:[];
+ return s.r.map((_,j)=>u.n*((draft.w===u.w?0:weapons[draft.w][1][j]||0)+(kit[j]||0)))
+}
+function equip(){
+ let u=s.units[active],cost=price();if(u.tile!==null||cost.some((v,i)=>v>s.r[i])||gate('w',draft.w)||gate('a',draft.a))return;
+ save();s.r=s.r.map((v,i)=>v-cost[i]);u.w=draft.w;u.a=draft.a;el('gear').close();render();say('Отряд '+u.id+' · снаряжено '+u.n+' чел.')
+}
+function equipment(){
+ let u=s.units[active],cost=price(),lack=cost.map((v,i)=>Math.max(0,v-s.r[i])),short=lack.some(Boolean);
+ function choices(key,list){return list.map(([name,c,v,h,m],i)=>{
+ if(key==='a'&&draft.w>=5)[name,c,v]=bodyArmor({a:i,w:draft.w});
+ let why=gate(key,i),desc=key==='w'?'Урон +'+v+(i>=5?' · без щита':''):'Защита +'+v+(h?' · HP +'+h+'% · Мораль +'+m:'');
+ return action('<b>'+name+'</b><small>'+desc+'</small><small>'+(i===u[key]?'Надето':fmt(c))+'</small>'+(why?'<em>'+why+'</em>':''),'draft.'+key+'='+i+';if(draft.w>=5&&draft.a===1)draft.a=0;equipment()',!!why,draft[key]===i?'on':'')}).join('')}
+ put('gear','<div class="line"><h3>Отряд '+u.id+' · '+u.n+' чел. · '+rankFor(u.xp).name+' · опыт на бойца '+u.xp+'</h3>'+action('Закрыть',"el(\'gear\').close()")+'</div>'+parade(draft)+stats(draft)+'<small>Цена и бонусы за бойца</small><div class="equip"><div>Оружие'+choices('w',weapons)+'</div><div>Доспехи'+choices('a',armor)+'</div></div><div class="bill"><b>На весь отряд · '+fmt(cost)+'</b>'+(short?'<p><em>Не хватает · '+fmt(lack)+'</em></p>':'')+'<small>Смена оплачивается только для выбранных новых предметов. Старые теряются. Кожа продаётся на рынке.</small><div class="line">'+(count(9)?trade():'')+action('Применить','equip()',!!gate('a',draft.a)||short||draft.w===u.w&&draft.a===u.a,'gold')+'</div></div>')
+}
+
+function render(){
+let m=s.m%12,e=economy(),html='',scroll=el('list').scrollTop;
+el('camp').disabled=!!(s.m||s.q.length||s.b.length>1);put('date',(s.demo?'Учения · ':'')+months[m]+' · Год '+(1+Math.floor(s.m/12))+'<br><small>Итоги · Ход '+(s.m+1)+' · '+['Весна','Лето','Осень','Зима'][Math.floor(m/3)]+'</small>');
+put('res',s.r.map((v,i)=>'<span title="'+['Золото','Еда','Дерево','Камень','Инструменты','Железо','Кожа'][i]+'">'+ico[i]+' '+v+(i===1?'<small> / '+cap()+'</small>':'')+'</span>').join(''));
+let beds=5*count(3),space=beds-s.pop,proj=growth(upcomingBeds(),s.r[1]+e.r[1]);
+put('people','<div><b>Жители '+s.pop+'</b>　Без работы <b style="color:#b9df88">'+free()+'</b><br><small>Мест в хижинах '+beds+' · '+(space<0?'Не хватает '+(-space):'Свободно '+space)+' · Прирост +'+proj.gain+(s.half?' · остаток 0,5':'')+'</small></div><div>Строители '+buttons(-1,s.n,s.pop)+'</div><div class="bar">'+[free(),s.n,used(),s.g].map((v,i)=>'<i style="flex:'+v+';background:'+['#a5c77c','#eabd75','#78aec5','#d27e68'][i]+'"></i>').join('')+'</div><small>🟢 Свободно '+free()+'　🟡 Строят '+s.n+'　🔵 Работают '+used()+'　🔴 В отрядах '+s.g+'</small>');
+put('tabs',['Строить','Жители','Стройки · '+s.q.length,'Казарма'+(s.units.length?' · '+s.units.length:'')].map((v,i)=>'<button class="'+(i===mode?'on':'')+'" onclick="tab('+i+')">'+v+'</button>').join(''));
+if(!mode)T.forEach(([name,icon,c,l,w,desc],k)=>{if(k>0&&k!==13&&k!==14)html+='<button class="card '+(k===pick?'on':'')+'" onclick="choose('+k+')">'+thumb(k)+'<b>'+name+'</b>　🔨 '+l+'<small>'+desc+(w?' · мест '+w:'')+'</small>'+(aff(k)?fmt(c):'<em>'+fmt(c)+'</em>')+'</button>'});
+if(mode===1)for(let {i,k,w} of [...s.b].sort((a,b)=>(b.i===sel)-(a.i===sel))){let t=T[k],u=k===1?13:k===13?14:0;html+='<div class="card '+(sel===i?'on':'')+'">'+thumb(k)+'<b>'+t[0]+' · '+pos(i)+'</b><small>'+t[5]+'</small>'+(k===9?trade():"")+(t[4]?buttons(i,w,t[4])+' / '+t[4]:'')+(u&&!s.q.some(q=>q.i===i)?'<small>'+fmt(T[u][2])+' · 🔨 '+T[u][3]+'</small><button onclick="expand('+i+','+u+')">→ '+T[u][0]+' · '+(u===13?'2 клетки':'4 клетки')+'</button>':'')+'</div>'}
+if(mode===1&&!s.b.some(b=>T[b.k][4]))html+='<div class="card">Рабочих мест пока нет. Постройте огород или лесопилку.</div>';
+if(mode===2){let sum=0;s.q.forEach(({i,k,l},j)=>{sum+=l;html+='<div class="card"><b>'+(j+1)+'. '+T[k][0]+' · '+pos(i)+'</b><small>Работы '+l+' · '+(s.n?'через '+Math.ceil(sum/s.n)+' мес.':'Нет строителей')+'</small>'+(j?'<button onclick="queue('+j+',true)">↑ Выше</button> ':'')+'<button onclick="queue('+j+',false)">Отменить заказ</button></div>'});if(!s.q.length)html='<div class="card">Строек в очереди нет. <button onclick="tab(0)">Выбрать здание</button></div>'}
+if(mode===3)html=barracksPanel();
+put('list',html);el('list').scrollTop=scroll;put('forecast','<small>За месяц'+(s.grain||e.grain?' · Урожай '+s.grain+' + '+e.grain:'')+'</small><br>'+fmt(e.r,true));put('log',s.log.slice(0,5).join('<br>'));el('undo').disabled=!h.length;draw()}
+let seed=123,rnd=()=> (seed=seed*16807%2147483647)/2147483647;
+let land='<defs><radialGradient id="g"><stop stop-color="#baca7d"/><stop offset="1" stop-color="#739244"/></radialGradient></defs><rect width="840" height="472" fill="url(#g)"/>';
+for(let i=0;i<1200;i++)land+='<path d="M'+(rnd()*840|0)+' '+(rnd()*472|0)+'l-2 -4 3 3 2 -4" stroke="'+(rnd()>.5?'#dae281':'#587431')+'" opacity=".4" fill="none"/>';
+let river='M-8 -10Q130 78 38 180T45 350T53 500';for(let [w,c] of [[57,'#bca574'],[46,'#417d81'],[37,'#60a3a4']])land+='<path d="'+river+'" fill="none" stroke="'+c+'" stroke-width="'+w+'"/>';
+land+='<path d="M0 197 Q230 172 428 237T850 362" stroke="#c4aa6b" stroke-width="16" fill="none"/>';
+for(let i=0;i<10;i++)land+='<rect x="'+i*6+'" y="182" width="6" height="26" fill="#bd9057" stroke="#745130"/>';
+let trees=[];for(let n=0;n<350;n++){let x=rnd()*850|0,y=rnd()*502|0;if(x<104||Math.abs(x-428)+2*Math.abs(y-236)<415||x>710&&y<125||Math.abs(y-365)<17&&x>680)continue;trees.push([x,y])}
+for(let [x,y] of trees.sort((a,b)=>a[1]-b[1]))land+='<g transform="translate('+x+' '+y+') scale('+(rnd()*.65+.65)+')"><ellipse cx="5" rx="14" ry="5" opacity=".17"/><path d="M0 0V-16" stroke="#735130" stroke-width="4"/><path d="M0-43L-13-18H-8L-16-6Q0 1 16-6L8-18H13Z" fill="'+['#365938','#547433','#3f683a','#7a8a38'][rnd()*4|0]+'" stroke="#405632"/><path d="M0-42L-13-18H-8L-16-6L-3-12Z" fill="#d8df69" opacity=".39"/></g>';
+for(let i=0;i<28;i++)land+='<g transform="translate('+(726+rnd()*115)+' '+(20+rnd()*100)+')"><path d="M-20 0L-9-17 5-21 21-3 2 6Z" fill="#868c7d" stroke="#545948"/><path d="M-20 0L-9-17 5-21 1-5Z" fill="#c1c1a7"/></g>';
+const rects={15:'0 0 852 887',16:'914 0 860 887',7:'6 32 503 452',8:'524 16 489 470',9:'1027 42 506 444',10:'73 510 365 505',11:'520 597 464 382',12:'1030 550 490 454',1:'25 110 370 230',13:'410 40 415 313',14:'828 0 426 390',2:'0 424 420 368',3:'428 430 381 361',4:'816 420 438 375',5:'0 830 421 410',6:'422 842 406 386',0:'830 796 424 458'};
+function sprite(k,x,y,w,h,cls=''){return '<svg class="'+cls+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" overflow="hidden" viewBox="'+rects[k]+'" preserveAspectRatio="none"><use href="#'+(k>=15?'smith':k>=7&&k<=12?'extra':'atlas')+'"/></svg>'}
+function thumb(k){return rects[k]?sprite(k,0,0,62,60,'thumb'):T[k][1]+' '}
+function point(i){let [x,y]=xy(i);return [428+(x-y)*35,236+(x+y-10)*17.5]}
+function draw(){
+let a='',hits='',o='';
+for(let i=0;i<121;i++){
+ let [X,Y]=point(i),b=at(s.b,i),q=at(s.q,i),p='M'+X+' '+(Y-17.5)+'l35 17.5 -35 17.5 -35 -17.5Z';
+ a+='<path d="'+p+'" fill="'+(q?'#bb884988':i%2?'#fff7ab11':'#42591a0d')+'"/>';
+ let grow=target!==null?empty(i):options.some(v=>v.add.includes(i));
+ hits+='<path d="'+p+'" class="cell '+(b&&sel===b.i?'sel ':'')+(grow?'grow':'')+'" onclick="cell('+i+')"><title>'+pos(i)+' · '+(grow?'Расширить':q?T[q.k][0]:b?T[b.k][0]:'Свободно')+'</title></path>';
+}
+for(let b of [...s.b].sort((a,b)=>point(a.i)[1]-point(b.i)[1])){
+ let {k,w}=b,c=cells(b),X=0,Y=0;
+ for(let i of c){let [x,y]=point(i);X+=x/c.length;Y+=y/c.length}
+ let width=k===10?56:k===0?84:k===13?104:k===14?138:68,height=k===10?82:k===11?48:k===1?36:k===13?60:k===14?109:k===0?88:59;
+ o+='<g transform="translate('+X+' '+Y+')"><ellipse rx="29" ry="12" opacity=".22"/>';
+ if(rects[k]){let flip=k===13&&Math.abs(c[0]-c[1])===1;
+ o+='<g transform="scale('+(flip?-1:1)+' 1)">'+sprite(k,-width/2,17.5*Math.sqrt(c.length)-height,width,height)+'</g>'}
+ else o+='<text text-anchor="middle" font-size="32" y="6">'+T[k][1]+'</text>';
+ if(T[k][4])o+='<g transform="translate(0 '+(16*Math.sqrt(c.length))+')"><rect x="-15" y="-8" width="30" height="16" rx="5" fill="#25372e"/><text y="4" font-size="12" text-anchor="middle" fill="white">'+w+'/'+T[k][4]+'</text></g>';
+ o+='</g>'
+}
+s.q.forEach((q,j)=>{for(let i of cells(q)){if(at(s.b,i))continue;let [x,y]=point(i);o+='<g transform="translate('+x+' '+y+')"><path d="M-23 3V-15L20 3V-15L-23 3" stroke="#70512e" stroke-width="4" fill="none"/><circle cy="-6" r="13" fill="#443620" stroke="#ffe794"/><text y="-1" text-anchor="middle" fill="white">'+(j+1)+'</text></g>'}});
+put('map',land+a+o+figures()+hits)}
+init()
+</script></html>
